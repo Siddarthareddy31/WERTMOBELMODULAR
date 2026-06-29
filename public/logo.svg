@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <!-- Trunk -->
+  <path d="M97,148 L97,105 Q97,95 91,88 C88,85 85,82 85,76 L89,76 C91,80 94,83 97,85 L99,78 C100,75 100,75 101,78 L103,85 C106,83 109,80 111,76 L115,76 C115,82 112,85 109,88 Q103,95 103,105 L103,148 Z" fill="#4A3423" />
+  
+  <!-- Ground Curve -->
+  <path d="M65,160 Q100,154 135,160" stroke="#4A3423" stroke-width="2.5" stroke-linecap="round" fill="none" />
+  
+  <!-- Leaves & Fruits Group -->
+  <g id="canopy">
+    <!-- Row 1: Outer leaves -->
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#75a538" transform="rotate(0, 100, 85)" />
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#4b7829" transform="rotate(15, 100, 85)" />
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#9dbf39" transform="rotate(30, 100, 85)" />
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#bada55" transform="rotate(45, 100, 85)" />
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#75a538" transform="rotate(60, 100, 85)" />
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#4b7829" transform="rotate(75, 100, 85)" />
+    
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#9dbf39" transform="rotate(-15, 100, 85)" />
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#bada55" transform="rotate(-30, 100, 85)" />
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#75a538" transform="rotate(-45, 100, 85)" />
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#4b7829" transform="rotate(-60, 100, 85)" />
+    <path d="M100,25 C103,25 105,29 100,35 C95,29 97,25 100,25 Z" fill="#9dbf39" transform="rotate(-75, 100, 85)" />
+
+    <!-- Row 2: Middle-outer leaves -->
+    <path d="M100,38 C103,38 105,42 100,48 C95,42 97,38 100,38 Z" fill="#bada55" transform="rotate(7, 100, 85)" />
+    <path d="M100,38 C103,38 105,42 100,48 C95,42 97,38 100,38 Z" fill="#75a538" transform="rotate(22, 100, 85)" />
+    <path d="M100,38 C103,38 105,42 100,48 C95,42 97,38 100,38 Z" fill="#4b7829" transform="rotate(37, 100, 85)" />
+    <path d="M100,38 C103,38 105,42 100,48 C95,42 97,38 100,38 Z" fill="#9dbf39" transform="rotate(52, 100, 85)" />
+    <path d="M100,38 C103,38 105,42 100,48 C95,42 97,38 100,38 Z" fill="#bada55" transform="rotate(67, 100, 85)" />
+    
+    <path d="M100,38 C103,38 105,42 100,48 C95,42 97,38 100,38 Z" fill="#4b7829" transform="rotate(-7, 100, 85)" />
+    <path d="M100,38 C103,38 105,42 100,48 C95,42 97,38 100,38 Z" fill="#9dbf39" transform="rotate(-22, 100, 85)" />
+    <path d="M100,38 C103,38 105,42 100,48 C95,42 97,38 100,38 Z" fill="#75a538" transform="rotate(-37, 100, 85)" />
+    <path d="M100,38 C103,38 105,42 100,48 C95,42 97,38 100,38 Z" fill="#bada55" transform="rotate(-52, 100, 85)" />
+    <path d="M100,38 C103,38 105,42 100,48 C95,42 97,38 100,38 Z" fill="#4b7829" transform="rotate(-67, 100, 85)" />
+
+    <!-- Row 3: Middle leaves -->
+    <path d="M100,50 C103,50 105,54 100,60 C95,54 97,50 100,50 Z" fill="#75a538" transform="rotate(0, 100, 85)" />
+    <path d="M100,50 C103,50 105,54 100,60 C95,54 97,50 100,50 Z" fill="#9dbf39" transform="rotate(15, 100, 85)" />
+    <path d="M100,50 C103,50 105,54 100,60 C95,54 97,50 100,50 Z" fill="#bada55" transform="rotate(30, 100, 85)" />
+    <path d="M100,50 C103,50 105,54 100,60 C95,54 97,50 100,50 Z" fill="#4b7829" transform="rotate(45, 100, 85)" />
+    <path d="M100,50 C103,50 105,54 100,60 C95,54 97,50 100,50 Z" fill="#75a538" transform="rotate(60, 100, 85)" />
+    
+    <path d="M100,50 C103,50 105,54 100,60 C95,54 97,50 100,50 Z" fill="#4b7829" transform="rotate(-15, 100, 85)" />
+    <path d="M100,50 C103,50 105,54 100,60 C95,54 97,50 100,50 Z" fill="#75a538" transform="rotate(-30, 100, 85)" />
+    <path d="M100,50 C103,50 105,54 100,60 C95,54 97,50 100,50 Z" fill="#bada55" transform="rotate(-45, 100, 85)" />
+    <path d="M100,50 C103,50 105,54 100,60 C95,54 97,50 100,50 Z" fill="#9dbf39" transform="rotate(-60, 100, 85)" />
+
+    <!-- Row 4: Inner leaves -->
+    <path d="M100,62 C103,62 105,66 100,72 C95,66 97,62 100,62 Z" fill="#9dbf39" transform="rotate(7, 100, 85)" />
+    <path d="M100,62 C103,62 105,66 100,72 C95,66 97,62 100,62 Z" fill="#bada55" transform="rotate(22, 100, 85)" />
+    <path d="M100,62 C103,62 105,66 100,72 C95,66 97,62 100,62 Z" fill="#75a538" transform="rotate(37, 100, 85)" />
+    <path d="M100,62 C103,62 105,66 100,72 C95,66 97,62 100,62 Z" fill="#4b7829" transform="rotate(50, 100, 85)" />
+    
+    <path d="M100,62 C103,62 105,66 100,72 C95,66 97,62 100,62 Z" fill="#4b7829" transform="rotate(-7, 100, 85)" />
+    <path d="M100,62 C103,62 105,66 100,72 C95,66 97,62 100,62 Z" fill="#75a538" transform="rotate(-22, 100, 85)" />
+    <path d="M100,62 C103,62 105,66 100,72 C95,66 97,62 100,62 Z" fill="#bada55" transform="rotate(-37, 100, 85)" />
+    <path d="M100,62 C103,62 105,66 100,72 C95,66 97,62 100,62 Z" fill="#9dbf39" transform="rotate(-50, 100, 85)" />
+
+    <!-- Red Fruits (Scattered Apples) -->
+    <circle cx="100" cy="42" r="4.5" fill="#a62b2b" />
+    <circle cx="70" cy="55" r="4.5" fill="#a62b2b" />
+    <circle cx="130" cy="52" r="4.5" fill="#a62b2b" />
+    <circle cx="85" cy="72" r="4.5" fill="#a62b2b" />
+    <circle cx="115" cy="75" r="4.5" fill="#a62b2b" />
+    <circle cx="118" cy="44" r="4.5" fill="#a62b2b" />
+    <circle cx="80" cy="41" r="4.5" fill="#a62b2b" />
+    <circle cx="56" cy="72" r="4.5" fill="#a62b2b" />
+    <circle cx="144" cy="78" r="4.5" fill="#a62b2b" />
+  </g>
+</svg>
