@@ -7,9 +7,9 @@ import { motion, AnimatePresence } from "framer-motion";
 const navLinks = [
   { name: "About", href: "#about" },
   { name: "Collection", href: "#collection" },
-  { name: "Projects", href: "#projects" },
   { name: "Why Us", href: "#why-choose-us" },
   { name: "Process", href: "#process" },
+  { name: "Videos", href: "#walkthrough-videos" },
   { name: "Wertmobel AI", href: "#chat", isChatTrigger: true },
   { name: "Location", href: "#location" },
 ];

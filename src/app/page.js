@@ -22,7 +22,8 @@ import {
   ChevronRight,
   FileText,
   Star,
-  Bot
+  Bot,
+  X
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Chatbot from "@/components/Chatbot";
@@ -40,35 +41,35 @@ const BUILD_CATEGORIES = [
     icon: "🚪",
     title: "Custom Wardrobes",
     desc: "Walk-in wardrobes, sliding and swing systems with custom organization, integrated LED lighting, and glass doors.",
-    image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80",
+    image: "/wardrobe-old-stock.jpg",
     tags: ["Walk-in", "Sliding", "Sensor Lights", "Glass Shutters"]
   },
   {
     icon: "🛋",
     title: "Living Room",
     desc: "Luxury entertainment units, console tables, paneling systems, and bespoke shelving crafted to complement your theme.",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80",
+    image: "/cabinetry-old-stock.jpg",
     tags: ["TV Units", "Wall Panels", "Consoles", "Shelving"]
   },
   {
     icon: "💼",
     title: "Office Furniture",
     desc: "Collaborative desks, ergonomic workstations, storage units, and conference tables matching corporate brand aesthetics.",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80",
+    image: "/whatsapp-real-pic.jpg",
     tags: ["Executive Desks", "Cabins", "Boardrooms", "Storages"]
   },
   {
     icon: "🏫",
     title: "Educational Institutions",
     desc: "Safe, durable, modular desks, library racks, laboratory cabinets, and institutional seating solutions.",
-    image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80",
+    image: "/about-us-stock-1.jpg",
     tags: ["Smart Classrooms", "Labs", "Libraries", "Desks"]
   },
   {
     icon: "🏢",
     title: "Commercial Interiors",
     desc: "Sleek retail display systems, reception counters, lobby panelling, and premium hospitality furniture.",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80",
+    image: "/about-us-stock-2.jpg",
     tags: ["Receptions", "Retails", "Lobbies", "Cafe Booths"]
   }
 ];
@@ -259,6 +260,19 @@ const VIDEO_TESTIMONIALS = [
   }
 ];
 
+const trackCTAClick = (ctaType) => {
+  if (typeof window !== "undefined") {
+    try {
+      const stored = localStorage.getItem("wertmobel_analytics");
+      let analytics = stored ? JSON.parse(stored) : { whatsapp_clicks: 0, call_clicks: 0, consultation_clicks: 0, chatbot_opens: 0, sessions: 0 };
+      analytics[ctaType] = (analytics[ctaType] || 0) + 1;
+      localStorage.setItem("wertmobel_analytics", JSON.stringify(analytics));
+    } catch (e) {
+      console.error("Failed to track click:", e);
+    }
+  }
+};
+
 export default function Home() {
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [sliderPositions, setSliderPositions] = useState({});
@@ -270,6 +284,18 @@ export default function Home() {
   const [stats, setStats] = useState({ projects: 0, employees: 0, years: 0, custom: 0 });
 
   useEffect(() => {
+    // Increment site sessions on mount
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("wertmobel_analytics");
+        let analytics = stored ? JSON.parse(stored) : { whatsapp_clicks: 0, call_clicks: 0, consultation_clicks: 0, chatbot_opens: 0, sessions: 0 };
+        analytics.sessions = (analytics.sessions || 0) + 1;
+        localStorage.setItem("wertmobel_analytics", JSON.stringify(analytics));
+      } catch (e) {
+        console.error("Failed to track session:", e);
+      }
+    }
+
     // Simple counter tick simulation
     const interval = setInterval(() => {
       setStats((prev) => {
@@ -392,6 +418,7 @@ export default function Home() {
             </a>
             <a
               href="#contact"
+              onClick={() => trackCTAClick("consultation_clicks")}
               className="px-8 py-4 rounded-full border border-zinc-300 hover:border-gold-500/50 bg-white/20 hover:bg-gold-500/5 text-zinc-800 hover:text-gold-700 font-bold tracking-widest text-xs uppercase transition-all duration-300 flex items-center justify-center gap-2"
             >
               Get Free Consultation
@@ -468,18 +495,21 @@ export default function Home() {
 
           {/* Right Block */}
           <div className="relative">
+            {/* Video Label */}
+            <span className="text-[10px] uppercase tracking-[0.25em] text-gold-600 font-bold mb-3 block">Assembly Line Tour</span>
+
             {/* Background gold glow card */}
             <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-gold-500/20 to-zinc-200/50 blur-lg opacity-40 pointer-events-none" />
 
-            {/* Factory visual content */}
-            <div className="relative glass rounded-2xl overflow-hidden aspect-video shadow-2xl border border-black/5">
-              <img
-                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
-                alt="WertMobel Factory Unit"
-                className="w-full h-full object-cover filter contrast-110 brightness-95 hover:scale-105 transition-transform duration-700"
+            {/* Factory visual content - Vimeo Embed */}
+            <div className="relative glass rounded-2xl overflow-hidden aspect-video shadow-2xl border border-black/5 bg-zinc-950">
+              <iframe
+                src="https://player.vimeo.com/video/644235907?byline=0&portrait=0"
+                className="absolute inset-0 w-full h-full border-0"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                title="WertMöbel Assembly Line Tour"
               />
-              {/* Overlay stats drawer */}
-              <div className="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent" />
             </div>
 
             {/* Statistics Counters Grid */}
@@ -848,6 +878,53 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 7. Factory Videos Showcase */}
+      <section id="walkthrough-videos" className="py-24 bg-zinc-50 relative border-t border-black/5">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-xs uppercase tracking-[0.25em] text-gold-600 font-bold mb-3 block">Inside the Facility</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 uppercase">
+              Walkthrough <span className="text-gold-gradient font-light">of Videos</span>
+            </h2>
+            <p className="text-zinc-600 text-sm mt-3 font-light">
+              See our high-precision German CNC machinery and clean assembly lines in action.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="relative glass rounded-2xl overflow-hidden aspect-video border border-black/5 bg-black shadow-lg">
+              <iframe
+                src="https://player.vimeo.com/video/702734194?h=cb37ca19f5&title=0&byline=0&portrait=0"
+                className="absolute inset-0 w-full h-full border-0"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                title="Homag CNC Machine Demo"
+              />
+            </div>
+
+            <div className="relative glass rounded-2xl overflow-hidden aspect-video border border-black/5 bg-black shadow-lg">
+              <iframe
+                src="https://player.vimeo.com/video/644235907?title=0&byline=0&portrait=0"
+                className="absolute inset-0 w-full h-full border-0"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                title="Modular Kitchen Manufacturing Tour"
+              />
+            </div>
+
+            <div className="relative glass rounded-2xl overflow-hidden aspect-video border border-black/5 bg-black shadow-lg">
+              <iframe
+                src="https://player.vimeo.com/video/675319290?h=073a019b29&title=0&byline=0&portrait=0"
+                className="absolute inset-0 w-full h-full border-0"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                title="Completed Site Walkthrough"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 8. Floating AI Chatbot is integrated globally at page end */}
       <Chatbot />
 
@@ -874,12 +951,14 @@ export default function Home() {
                   href="https://wa.me/919441054880?text=Hi%20WertMobel,%20I'd%20like%20to%20get%20a%20free%20design%20consultation."
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackCTAClick("whatsapp_clicks")}
                   className="px-8 py-4 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-black font-bold tracking-widest text-xs uppercase flex items-center justify-center gap-2.5 transition-colors"
                 >
                   WhatsApp Us
                 </a>
                 <a
                   href="tel:+919441054880"
+                  onClick={() => trackCTAClick("call_clicks")}
                   className="px-8 py-4 rounded-full bg-gradient-to-r from-gold-600 to-gold-400 hover:brightness-110 text-black font-bold tracking-widest text-xs uppercase flex items-center justify-center gap-2.5 transition-all"
                 >
                   Call Now
@@ -910,15 +989,15 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-4">
               <div className="glass rounded-xl overflow-hidden aspect-video border border-black/5 bg-white">
                 <img
-                  src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=400&q=80"
-                  alt="Industrial machinery"
+                  src="/factory-exterior.png"
+                  alt="Factory Building Exterior"
                   className="w-full h-full object-cover filter brightness-95 contrast-110"
                 />
               </div>
               <div className="glass rounded-xl overflow-hidden aspect-video border border-black/5 bg-white">
                 <img
-                  src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=400&q=80"
-                  alt="Assembly line"
+                  src="/factory-machine.png"
+                  alt="Factory CNC Machinery"
                   className="w-full h-full object-cover filter brightness-95 contrast-110"
                 />
               </div>
@@ -976,12 +1055,6 @@ export default function Home() {
                 Get Directions
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
-              <a
-                href="#contact"
-                className="px-6 py-3.5 rounded-full bg-gradient-to-r from-gold-600 to-gold-400 text-black text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 group hover:brightness-110 transition-all duration-300"
-              >
-                Schedule Factory Tour
-              </a>
             </div>
           </div>
         </div>
@@ -1038,7 +1111,7 @@ export default function Home() {
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-gold-700" />
-                <a href="tel:+919441054880" className="hover:text-gold-700 transition-colors font-semibold">+91 94410 54880</a>
+                <a href="tel:+919441054880" onClick={() => trackCTAClick("call_clicks")} className="hover:text-gold-700 transition-colors font-semibold">+91 94410 54880</a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-gold-700 mt-0.5 flex-shrink-0" />
@@ -1052,6 +1125,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 md:px-12 border-t border-black/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-medium">
           <p>© {new Date().getFullYear()} WertMöbel modular spaces. All rights reserved.</p>
           <div className="flex gap-6">
+            <a href="/admin" className="hover:text-gold-700 font-semibold transition-colors">Admin Panel</a>
+            <span>•</span>
             <a href="#" className="hover:text-zinc-800 transition-colors">Privacy Policy</a>
             <span>•</span>
             <a href="#" className="hover:text-zinc-800 transition-colors">Terms of Service</a>
